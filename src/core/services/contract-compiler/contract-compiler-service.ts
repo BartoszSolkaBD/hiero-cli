@@ -16,7 +16,10 @@ export class ContractCompilerServiceImpl implements ContractCompilerService {
   public async compileContract(
     params: CompilationParams,
   ): Promise<CompilationResult> {
-    const solc = await loadSolcVersion(params.solidityVersion);
+    const solc = await loadSolcVersion({
+      version: params.solidityVersion,
+      contractContent: params.contractContent,
+    });
     if (!params.contractContent.trim()) {
       throw new Error('Contract content is empty');
     }
